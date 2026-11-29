@@ -72,6 +72,7 @@ public class FaseDuelo {
         janelaDuelo.add(painel);
 
         // Variável para controlar o resultado
+        final boolean[] dueloFinalizou = {false};
         final boolean[] resultado = {false};
         final boolean[] podeAtirar = {false};
         final boolean[] jogadorAtirou = {false};
@@ -91,9 +92,9 @@ public class FaseDuelo {
 
                 Timer timerPistoleiro = new Timer(tempoPistoleiro, new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
-                        if (!jogadorAtirou[0]) {
+                        if (!jogadorAtirou[0] && !dueloFinalizou[0]) {
                             // Pistoleiro atirou primeiro! Jogador perde
-                            resultado[0] = false;
+                            dueloFinalizou[0] = true;
                             labelInstrucao.setText("VOCÊ FOI ATINGIDO!");
                             labelStatus.setText("O pistoleiro foi mais rápido...");
 
@@ -122,8 +123,12 @@ public class FaseDuelo {
 
             @Override
             public void keyPressed(KeyEvent e) {
+                if (dueloFinalizou[0]) {
+                    return;
+                }
                 if (!podeAtirar[0]) {
                     // Jogador atirou antes do sinal!
+                    dueloFinalizou[0] = true;
                     labelInstrucao.setText("VOCÊ ATIROU ANTES DO SINAL!");
                     labelStatus.setText("Desonra no duelo!");
                     timerSinal.stop();
@@ -143,7 +148,7 @@ public class FaseDuelo {
                 } else if (e.getKeyCode() == KeyEvent.VK_ENTER && espacoPressionado && !jogadorAtirou[0]) {
                     // Jogador atirou com sucesso!
                     jogadorAtirou[0] = true;
-                    resultado[0] = true;
+                    dueloFinalizou[0] = true;
 
                     labelInstrucao.setText("VOCÊ ACERTOU!");
                     labelInstrucao.setForeground(Color.GREEN);
