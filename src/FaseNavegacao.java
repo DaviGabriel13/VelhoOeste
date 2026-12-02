@@ -56,7 +56,7 @@ public class FaseNavegacao {
         JDialog dialogo = new JDialog();
         dialogo.setTitle("Localize o Pistoleiro");
         dialogo.setModal(true);
-        dialogo.setSize(400, 300);
+        dialogo.setSize(600, 450);
         dialogo.setLocationRelativeTo(null);
 
         JTextArea textoArea = new JTextArea(caminhoTexto);

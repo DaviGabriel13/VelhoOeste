@@ -195,19 +195,27 @@ public class FaseDuelo {
 
         } else {
             // Jogador perdeu
-            int tentarNovamente = JOptionPane.showConfirmDialog(
-                null,
-                "Você foi derrotado!\nVida restante: " + jogador.getVida() + "\n\nTentar o duelo novamente?",
-                "Derrota",
-                JOptionPane.YES_NO_OPTION
-            );
-
-            if (tentarNovamente == JOptionPane.YES_OPTION) {
-                jogador.restaurarVida(); // Restaura vida para tentar novamente
-                jogadorVenceu = iniciar(); // Tenta novamente (recursão)
-            } else {
-                jogadorVenceu = false;
+            if (!jogador.estaVivo()) {
+                JOptionPane.showMessageDialog(
+                    null,
+                    "Sua vida chegou a zero! Fim de jogo!"
+                );
+                return;
+            }else{
+                int tentarNovamente = JOptionPane.showConfirmDialog(
+                    null,
+                    "Você foi derrotado!\nVida restante: " + jogador.getVida() + "\n\nTentar o duelo novamente?",
+                    "Derrota",
+                    JOptionPane.YES_NO_OPTION
+                );
+                
+                if (tentarNovamente == JOptionPane.YES_OPTION) {
+                    jogadorVenceu = iniciar(); // Tenta novamente (recursão)
+                } else {
+                    jogadorVenceu = false;
+                }
             }
+            
         }
     }
 
