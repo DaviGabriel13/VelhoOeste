@@ -122,31 +122,6 @@ Derrote os 3 pistoleiros para completar o jogo e vingar sua mãe!
 
 ---
 
-## 🎓 Para Apresentação em Vídeo
-
-### Roteiro Sugerido:
-
-1. **Introdução** (1-2 min)
-   - Apresentar o grupo
-   - Explicar brevemente a proposta do jogo
-
-2. **Conceitos de POO** (3-4 min)
-   - Mostrar código da classe `Arma` (Encapsulamento)
-   - Mostrar classe `Personagem` (Abstração)
-   - Mostrar `Jogador` e `Pistoleiro` (Herança e Polimorfismo)
-   - Mostrar `Jogo` (Composição)
-
-3. **Demonstração do Jogo** (2-3 min)
-   - Executar o jogo
-   - Mostrar as duas fases
-   - Completar pelo menos um pistoleiro
-
-4. **Conclusão** (1 min)
-   - Recapitular os conceitos aplicados
-   - Dificuldades e aprendizados
-
----
-
 ## 📝 Observações
 
 - O jogo usa apenas bibliotecas padrão do Java (Swing)
@@ -168,5 +143,3 @@ Derrote os 3 pistoleiros para completar o jogo e vingar sua mãe!
 ✅ História e narrativa do jogo  
 
 ---
-
-**Boa sorte na apresentação! 🤠🔫**
